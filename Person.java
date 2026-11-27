@@ -9,9 +9,15 @@ public abstract class Person {
         this.name = name;
         this.contactNo = contactNo;
     }
-    public String getId() {return id;}
-    public String getName() {return name;}
-    public int getContact() {return contactNo;}
+    public String getId() {
+        return id;
+    }
+    public String getName() {
+        return name;
+    }
+    public int getContact() {
+        return contactNo;
+    }
     public abstract String getRole();
 
     // for updating resident details
