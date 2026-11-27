@@ -12,6 +12,7 @@ public class Resident extends Person {
         this.roomNo = "None";
         this.status = PaymentStatus.UNPAID;
     }
+
     public boolean isStudent() {
         return isStudent;
     }
@@ -42,7 +43,13 @@ public class Resident extends Person {
                 + " | Status: " + status;
     }
 
-    public String getRoomNo() { return roomNo; }
-    public PaymentStatus getStatus() { return status; }
-    public void setStatus(PaymentStatus status) { this.status = status; }
+    public String getRoomNo() { 
+        return roomNo; 
+    }
+    public PaymentStatus getStatus() {
+        return status; 
+    }
+    public void setStatus(PaymentStatus status) {
+        this.status = status;
+    }
 }
