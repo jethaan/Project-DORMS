@@ -27,6 +27,9 @@ public abstract class Person {
     }
     // method for getting details
     public String getDetails(){
-        return getRole() + " | ID: " + id + "| Name: " + name + "| Contact Number: " + contactNo;
+        return getRole() 
+        + " | ID: " + id 
+        + "| Name: " + name 
+        + "| Contact Number: " + contactNo;
     }
 }
