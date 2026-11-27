@@ -1,7 +1,7 @@
-// abstract class to
+// abstract class
 
 public abstract class Person {
-     private String id;
+     private final String id;
     private String name;
     private int contactNo;
     Person(String id, String name, int contactNo){
