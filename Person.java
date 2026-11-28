@@ -1,5 +1,4 @@
-// abstract class
-
+// abstract class and parent class of resident and staff
 public abstract class Person {
      private final String id;
     private String name;
@@ -9,6 +8,7 @@ public abstract class Person {
         this.name = name;
         this.contactNo = contactNo;
     }
+    // these are getters
     public String getId() {
         return id;
     }
