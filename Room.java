@@ -5,13 +5,14 @@ public abstract class Room implements Chargeable{
     private int occupantCount;
     private int vacantBeds;
     private double rate;
-    protected double STUDENT_DISCOUNT = 0.15; // 15% student discount?? or 5% lang?
-    public Room(String roomNo, int capacity, int occupantCount, int vacantBeds, double rate){
+
+    public static final double STUDENT_DISCOUNT = 0.10; // 10% studdent disc
+
+    public Room(String roomNo, int capacity,  double rate, int occupantCount){
         this.roomNo = roomNo;
         this.capacity = capacity;
-        this.occupantCount = occupantCount;
-        this.vacantBeds = vacantBeds;
         this.rate = rate;
+        this.occupantCount = occupantCount;
         calculateVacantBeds();
     }
     public String getRoomNo(){
@@ -55,6 +56,10 @@ public abstract class Room implements Chargeable{
             calculateVacantBeds();
         }
     }
+    public static double applyDiscount(Resident r, double baseRent) {
+        return r.isStudent() ? baseRent * (1 - STUDENT_DISCOUNT) : baseRent;
+    }
+
     public void updateRoom(int capacity, int vacantBeds, int occupantCount){
         this.capacity = capacity;
         this.vacantBeds = vacantBeds;
