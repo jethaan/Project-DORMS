@@ -1,4 +1,5 @@
 import java.time.LocalDate;     // --- used for validity period of payment
+
 public class Payment {
     private String paymentId;
     private String residentId;
@@ -13,7 +14,38 @@ public class Payment {
         this.datePaid = datePaid;
         this.validUntil = validUntil;
     }
+
+    // Getters
+    public String getPaymentId() {
+        return paymentId;
+    }
+
+    public String getResidentID() {
+        return residentId;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public LocalDate getDatePaid() {
+        return datePaid;
+    }
+
     public boolean isValid() {
         return !LocalDate.now().isAfter(validUntil);
+    }
+
+    public LocalDate getValidUntil() {
+        return validUntil;
+    }
+
+    @Override
+    public String toString() {
+        return "Payment ID: " + paymentId +
+               "\nResident ID: " + residentId +
+               "\nAmount: " + amount +
+               "\nDate paid: " + datePaid +
+               "\nValid Until: " + validUntil;
     }
 }
