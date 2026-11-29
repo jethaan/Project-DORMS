@@ -29,8 +29,9 @@ public abstract class Room implements Chargeable{
     public double getRate(){
         return rate;
     }
+    // this method updates and returns the number of vacant beds
     public final int calculateVacantBeds(){
-        this.vacantBeds = Math.max(0, this.capacity - this.occupantCount);
+        this.vacantBeds = Math.max(0, this.capacity - this.occupantCount); // this will return which number is larger between 0 and the formula 
         return this.vacantBeds;
     }
     public boolean hasVacancy(){
@@ -61,7 +62,7 @@ public abstract class Room implements Chargeable{
     }
     @Override 
     public abstract double computeCharge(Resident r);
-    
+
     @Override 
     public String toString() {
         return getClass().getSimpleName() 
