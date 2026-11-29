@@ -20,7 +20,7 @@ public class Payment {
         return paymentId;
     }
 
-    public String getResidentID() {
+    public String getResidentId() {
         return residentId;
     }
 
