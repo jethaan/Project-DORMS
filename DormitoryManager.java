@@ -3,11 +3,11 @@
 addResident() - DONE
 removeResident() - DONE
 searchResidentId() - DONE
-updateResidentId()
-addRoom()
-removeRoom()
-searchRoom()
-updateRoom()
+updateResident() - DONE
+addRoom() - DONE
+removeRoom() - DONE
+searchRoom() - DONE
+updateRoom() - DONE
 checkRoomAvailability()
 displayVacantRooms()
 displayOccupiedRooms()
@@ -24,21 +24,19 @@ import java.util.List;
 
 public class DormitoryManager {
     
-    private List<Resident> residents;
-    private List<Room> rooms;
-    private List<Assignment> assignments;
-    private List<Payment> payments;
-
-    public DormitoryManager() {
-        residents = new ArrayList<>();
-        rooms = new ArrayList<>();
-        assignments = new ArrayList<>();
-        payments = new ArrayList<>();
-    }
-
+    private final List<Resident> residents = new ArrayList<>();
+    private final List<Room> rooms = new ArrayList<>();
+    private final List<Assignment> assignments = new ArrayList<>();
+    private final List<Payment> payments = new ArrayList<>();
+    private int assignmentCounter = 1;
     // AddResident method
-    public void addResident(Resident resident) {
-        residents.add(resident);
+    public boolean addResident(Resident r) {
+        if (searchResident(r.getId()) != null){
+            return false;
+        }else{
+            residents.add(r);
+            return true;
+        }
     }
 
     // removeResident method
@@ -62,22 +60,59 @@ public class DormitoryManager {
     }
 
     // updateResident method
-
+    public boolean updateResident(String id, String name, int contactNo){
+        Resident r = searchResident(id);
+        if (r == null){
+            return false;
+        }else{
+            r.updateDetails(name, contactNo);
+            return true;
+        }
+    }
 
     // addRoom method
-
+    public boolean addRoom(Room room){
+        if (searchRoom(room.getRoomNo()) != null){
+            return false;
+        }else{
+            rooms.add(room);
+            return true;
+        }
+    }
 
     // removeRoom method
-
+    public boolean removeRoom(String roomNo){
+        Room r = searchRoom(roomNo);
+        if (r == null || r.getOccupantCount() > 0){
+            return false;
+        }   // this if block cant remove an occupied room
+        return rooms.remove(r);
+    }
 
     // searchRoom method
-
+    public Room searchRoom(String roomNo){
+        for (Room r : rooms)
+            if (r.getRoomNo().equalsIgnoreCase(roomNo))
+                return r;
+        return null;
+        }
 
     // updateRoom method
-
+    public boolean updateRoom(String roomNo, int capacity, int vacantBed, int occupied){
+        Room r = searchRoom(roomNo);
+        if (r == null){
+            return false;
+        }else{
+            r.updateRoom(capacity, vacantBed, occupied);
+            return true;
+        }
+    }
 
     // checkRoomAvailability method
-
+    public boolean checkRoomAvailability(String roomNo){
+        Room r = searchRoom(roomNo);
+        return r != null && r.hasVacancy();
+    }
 
     // displayVacantRooms method
 
@@ -86,7 +121,14 @@ public class DormitoryManager {
 
 
     // calculateRent method
-
+    public double calculateRent(String id, double baseRent){
+        Resident r = searchResident(id);
+            if (r == null){
+                return -1;
+            }else{
+                return Room.applyDiscount(r, baseRent);
+            }
+    }
 
     // recordPayment method
     public void recordPayment(Payment payment) {
@@ -115,12 +157,42 @@ public class DormitoryManager {
     }
 
     // assignRoom method
-
+    public boolean assignRoom(String name, String roomNo){
+        Resident r = findResident(name);
+        Room room = searchRoom(roomNo);
+        if (r == null || room == null){
+            return false;
+        }
+        if (r.getRoomNo() != null){
+            return false;
+        }
+        if (!room.hasVacancy()){
+            return false;
+        }
+        room.addOccupant();
+        r.assignRoom(room.getRoomNo());
+        assignments.add(new Assignment("ASSIGN-" + assignmentCounter++, r, room));
+        return true;
+    }
 
     // checkOut method
-
+    public boolean checkOut(String id){
+        Assignment a = activeAssignmentOf(id);
+        if (a == null){
+            return false;
+        }
+        a.getRoom().removeOccupant();
+        a.getResident().checkOut();
+        a.checkOut();
+        return true;
+    }
 
     // transferResident method
 
-    
+    // -- other methods
+     private Assignment activeAssignmentOf(String id) {
+        for (Assignment a : assignments)
+            if (a.isActive() && a.getResident().getId().equalsIgnoreCase(id)) return a;
+        return null;
+    }
 }
