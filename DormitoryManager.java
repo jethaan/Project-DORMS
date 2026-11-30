@@ -11,11 +11,11 @@ updateRoom() - DONE
 checkRoomAvailability()
 displayVacantRooms()
 displayOccupiedRooms()
-calculateRent()
+calculateRent() - DONE
 recordPayment() - DONE
 viewPaymentHistory() - DONE
-assignRoom()
-checkOut()
+assignRoom() - DONE
+checkOut() - DONE
 transferResident()
 ---------------- */
 
