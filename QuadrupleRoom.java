@@ -1,10 +1,11 @@
-// --- this class will inherit from Room.java
 public class QuadrupleRoom extends Room {
-    public QuadrupleRoom(String roomNo, double rate, int initialOccupants){
-        super(roomNo, 4, rate, initialOccupants);
+    public QuadrupleRoom(String roomNo, int occupantCount, double rate) {
+        super(roomNo, 4, occupantCount, rate);
     }
-    @Override 
-    public double computeCharge(Resident r){
-        return applyDiscount(r, getRate());
+
+    @Override
+    public double computeCharge(Resident r) {
+        double base = getRate();
+        return r.isStudent() ? base * (1 - STUDENT_DISCOUNT) : base;
     }
 }

@@ -8,11 +8,11 @@ public abstract class Room implements Chargeable{
 
     public static final double STUDENT_DISCOUNT = 0.10; // 10% studdent disc
 
-    public Room(String roomNo, int capacity,  double rate, int occupantCount){
+    public Room(String roomNo, int capacity, int occupantCount,  double rate){
         this.roomNo = roomNo;
         this.capacity = capacity;
-        this.rate = rate;
         this.occupantCount = occupantCount;
+        this.rate = rate;
         calculateVacantBeds();
     }
 
@@ -83,9 +83,9 @@ public abstract class Room implements Chargeable{
     @Override 
     public String toString() {
         return getClass().getSimpleName() 
-            + " [" + roomNo + "] | Capacity: " + capacity
-            + " | Occupants: " + occupantCount 
-            + " | Vacant: " + vacantBeds
-            + " | Rate: " + rate;
+            + "\n[" + roomNo + "] | Capacity: " + capacity
+            + "\n| Occupants: " + occupantCount 
+            + "\n| Vacant: " + vacantBeds
+            + "\n| Rate: " + rate;
     }
 }

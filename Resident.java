@@ -21,7 +21,9 @@ public class Resident extends Person {
     public void assignRoom(String roomNo) {
         this.roomNo = roomNo;
     }
-
+    public void setStudent(boolean isStudent){
+        this.isStudent = isStudent;
+    }
     public void checkOut() {
         this.roomNo = "None";
     }

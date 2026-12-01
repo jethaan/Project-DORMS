@@ -12,9 +12,9 @@ public abstract class Person {
     public abstract String getRole();
 
     public String getDetails() {
-        return "ID: " + id + 
-        " | Name: " + name + 
-        " | Contact: " + contact;
+        return "\n| ID: " + id + 
+        "\n| Name: " + name + 
+        "\n| Contact: " + contact;
     }
 
     public void updateDetails(String name, String contact) {
