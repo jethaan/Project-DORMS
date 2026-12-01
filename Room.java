@@ -83,7 +83,8 @@ public abstract class Room implements Chargeable{
     @Override 
     public String toString() {
         return getClass().getSimpleName() 
-            + "\n[" + roomNo + "] | Capacity: " + capacity
+            + "\nROOM [" + roomNo + "]" 
+            + "\n| Capacity: " + capacity
             + "\n| Occupants: " + occupantCount 
             + "\n| Vacant: " + vacantBeds
             + "\n| Rate: " + rate;
