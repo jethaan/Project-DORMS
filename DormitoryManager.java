@@ -29,7 +29,6 @@ public class DormitoryManager {
     private List<Room> rooms = new ArrayList<>();
     private List<Assignment> assignments = new ArrayList<>();
     private List<Payment> payments = new ArrayList<>();
-    private int assignmentCounter = 1;
     // AddResident method
     public void addResident(Resident resident) {
         residents.add(resident);

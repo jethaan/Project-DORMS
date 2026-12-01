@@ -1,4 +1,4 @@
-// --- parent class for two types of room: single and double or double and four person per room
+// --- parent class for two types of room: two and four person per room 
 public abstract class Room implements Chargeable{
     private final String roomNo;
     private int capacity;

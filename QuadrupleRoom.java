@@ -2,7 +2,6 @@ public class QuadrupleRoom extends Room {
     public QuadrupleRoom(String roomNo, int occupantCount, double rate) {
         super(roomNo, 4, occupantCount, rate);
     }
-
     @Override
     public double computeCharge(Resident r) {
         double base = getRate();
