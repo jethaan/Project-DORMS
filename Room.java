@@ -15,47 +15,59 @@ public abstract class Room implements Chargeable{
         this.occupantCount = occupantCount;
         calculateVacantBeds();
     }
+
     public String getRoomNo(){
         return roomNo;
     }
+
     public int getCapacity(){
         return capacity;
     }
+
     public int getOccupantCount(){
         return occupantCount;
     }
+
     public int getVacantBeds(){
         return vacantBeds;
     }
+
     public double getRate(){
         return rate;
     }
+
     // this method updates and returns the number of vacant beds
     public final int calculateVacantBeds(){
         this.vacantBeds = Math.max(0, this.capacity - this.occupantCount); // this will return which number is larger between 0 and the formula 
         return this.vacantBeds;
     }
+
     public boolean hasVacancy(){
         return vacantBeds > 0;
     }
+
     public boolean isVacant(){
         return occupantCount < capacity;
     }
+
     public boolean isOccupied(){
         return occupantCount > 0;
     }
+
     public void addOccupant(){
         if(hasVacancy()){
             occupantCount++;
             calculateVacantBeds();
         }
     }
+
     public void removeOccupant(){
         if (occupantCount > 0){
             occupantCount--;
             calculateVacantBeds();
         }
     }
+    
     public static double applyDiscount(Resident r, double baseRent) {
         return r.isStudent() ? baseRent * (1 - STUDENT_DISCOUNT) : baseRent;
     }
