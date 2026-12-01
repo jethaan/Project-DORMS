@@ -194,7 +194,6 @@ public class DormitoryManager {
     public boolean transferResident(String id, String newRoomNo) {
         Resident r = searchResident(id);
         Room newRoom = searchRoom(newRoomNo);
-
         if (r != null && newRoom != null && newRoom.hasVacancy()) {
             if (!r.getRoomNo().equals("None")) {
                 checkOut(id);

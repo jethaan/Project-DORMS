@@ -473,6 +473,7 @@ public class Main extends JFrame {
                 lblRoomStatus.setText("Error: Room No. already exists");
                 return;
             }
+            // try catch
             try {
                 double rate = Double.parseDouble(txtRoomRate.getText().trim());
                 int occ = Integer.parseInt(txtInitialOcc.getText().trim());
@@ -481,7 +482,6 @@ public class Main extends JFrame {
                     lblRoomStatus.setText("Occupants must be 0 to " + capacity);
                     return;
                 }
-
                 Room room = (cmbRoomType.getSelectedIndex() == 0)
                         ? new DoubleRoom(roomNo, occ, rate)
                         : new QuadrupleRoom(roomNo, occ, rate);
