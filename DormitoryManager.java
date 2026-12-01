@@ -5,7 +5,7 @@ removeResident() - DONE
 searchResidentId() - DONE
 updateResidentId() - DONE
 addRoom() - DONE
-removeRoom() - DON
+removeRoom() - DONE
 searchRoom() - DONE
 updateRoom() - DONE
 checkRoomAvailability() - DONE
