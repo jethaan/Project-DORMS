@@ -1,38 +1,31 @@
 import java.time.LocalDate;
 
 public class Assignment {
-    private final String assignmentID;
-    private final Resident resident;    
-    private final Room room;
-    private final LocalDate dateAssigned;
+    private String assignmentId;
+    private String residentId;
+    private String roomNo;
+    private LocalDate dateAssigned;
     private LocalDate dateCheckedOut;
 
-    public Assignment(String assignmentID, Resident resident, Room room) {
-        this.assignmentID = assignmentID;
-        this.resident = resident;
-        this.room = room;
-        this.dateAssigned = LocalDate.now();
+    public Assignment(String assignmentId, String residentId, String roomNo, LocalDate dateAssigned) {
+        this.assignmentId = assignmentId;
+        this.residentId = residentId;
+        this.roomNo = roomNo;
+        this.dateAssigned = dateAssigned;
+        this.dateCheckedOut = null;
     }
-    public boolean isActive(){
+
+    public boolean isActive() {
         return dateCheckedOut == null;
     }
-    public void checkOut(){
-        dateCheckedOut = LocalDate.now();    
+
+    public void checkOut() {
+        this.dateCheckedOut = LocalDate.now();
     }
-    // getters
-    public String getAssignmentID(){
-        return assignmentID;
-    }
-    public Resident getResident(){
-        return resident;
-    }
-    public Room getRoom(){
-        return room;
-    }
-    public LocalDate getDateAssigned(){
-        return dateAssigned;
-    }
-    public LocalDate getDateCheckedOut(){
-        return dateCheckedOut;
-    }
+
+    public String getAssignmentId() { return assignmentId; }
+    public String getResidentId() { return residentId; }
+    public String getRoomNo() { return roomNo; }
+    public LocalDate getDateAssigned() { return dateAssigned; }
+    public LocalDate getDateCheckedOut() { return dateCheckedOut; }
 }

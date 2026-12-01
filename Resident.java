@@ -6,8 +6,9 @@ public class Resident extends Person {
     private String roomNo;
     private PaymentStatus status;
     private List<Payment> paymentRecords = new ArrayList<>();
-    public Resident(String id, String name, int contactNo, boolean isStudent) {
-        super(id, name, contactNo);
+
+    public Resident(String id, String name, String contact, boolean isStudent) {
+        super(id, name, contact);
         this.isStudent = isStudent;
         this.roomNo = "None";
         this.status = PaymentStatus.UNPAID;
@@ -38,9 +39,9 @@ public class Resident extends Person {
     @Override
     public String getDetails() {
         return super.getDetails()
-                + " | Role: " + getRole()
-                + " | Room: " + roomNo
-                + " | Status: " + status;
+                + " \n| Role: " + getRole()
+                + " \n| Room: " + roomNo
+                + " \n| Status: " + status;
     }
 
     public String getRoomNo() { 

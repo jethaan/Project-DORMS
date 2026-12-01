@@ -1,13 +1,13 @@
 // this class will inherit from Person
 public class Staff extends Person{
     private String position;
-    public Staff(String id, String name, int contactNo, String position){
-        super(id, name, contactNo);
+    public Staff(String id, String name, String contact, String position){
+        super(id, name, contact);
         this.position = position;
     }
 
     public String getPosition(){
-        return position;
+        return "Staff (" + position +")";
     }
     
     @Override 
