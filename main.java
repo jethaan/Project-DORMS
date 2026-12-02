@@ -3,6 +3,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 
 public class Main extends JFrame {
 
@@ -36,7 +37,8 @@ public class Main extends JFrame {
     private JTextField txtResId, txtResName, txtResContact;
     private JCheckBox chkIsStudent;
     private JLabel lblResStatus;
-    private JTextArea txtResOutput;
+    private JTable tblResOutput;
+    private DefaultTableModel resTableModel;
 
     // 2. Room Panel Fields
     private JTextField txtRoomNo, txtRoomRate, txtInitialOcc;
@@ -74,14 +76,14 @@ public class Main extends JFrame {
 
         Color green = new Color(0, 128, 0);
         Color everGreen = new Color(5, 71, 42);
-        Color mintGreen = new Color(173,235,179);
+        Color mintGreen = new Color(173, 235, 179);
         Font titleFont = new Font("Arial", Font.BOLD, 24);
         Font subHeaderFont = new Font("Arial", Font.BOLD, 16);
         Font labelFont = new Font("Arial", Font.BOLD, 14);
         Font fieldFont = new Font("Arial", Font.PLAIN, 14);
         Font btnFont = new Font("Arial", Font.BOLD, 13);
 
-       // 1. top header banner
+        // 1. top header banner
         headerPanel = new JPanel(null);
         headerPanel.setBounds(0, 0, 1000, 75);
         headerPanel.setBackground(green);
@@ -92,12 +94,10 @@ public class Main extends JFrame {
         headerPanel.add(titleLabel);
         add(headerPanel);
 
-
         // 2. sidebar (left)
         sidebarPanel = new JPanel(null);
         sidebarPanel.setBounds(0, 80, 200, 570);
         sidebarPanel.setBackground(green);
-
 
         btnResidents = createMenuButton("Residents", 25, 25, btnFont);
         btnRooms = createMenuButton("Rooms", 25, 80, btnFont);
@@ -106,7 +106,6 @@ public class Main extends JFrame {
         btnPayments = createMenuButton("Payments & Rent", 25, 245, btnFont);
         btnExit = createMenuButton("EXIT", 25, 465, btnFont);
 
-
         sidebarPanel.add(btnResidents);
         sidebarPanel.add(btnRooms);
         sidebarPanel.add(btnOccupancy);
@@ -114,7 +113,6 @@ public class Main extends JFrame {
         sidebarPanel.add(btnPayments);
         sidebarPanel.add(btnExit);
         add(sidebarPanel);
-
 
         // 3. subheader banner
         subHeaderPanel = new JPanel(null);
@@ -127,13 +125,11 @@ public class Main extends JFrame {
         subHeaderPanel.add(subHeaderLabel);
         add(subHeaderPanel);
 
-
         // 4. content container
         contentContainer = new JPanel(null);
         contentContainer.setBounds(205, 120, 795, 530);
         contentContainer.setBackground(Color.WHITE);
         add(contentContainer);
-
 
         buildResidentPanel(mintGreen, everGreen, labelFont, fieldFont, btnFont);
         buildRoomPanel(mintGreen, everGreen, labelFont, fieldFont, btnFont);
@@ -150,7 +146,10 @@ public class Main extends JFrame {
         showPanel(residentPanel, "Resident Information");
 
         // sidebar navigation listeners
-        btnResidents.addActionListener(e -> showPanel(residentPanel, "Resident Information"));
+        btnResidents.addActionListener(e -> {
+            refreshResidentTable();
+            showPanel(residentPanel, "Resident Information");
+        });
         btnRooms.addActionListener(e -> showPanel(roomPanel, "Room Management"));
         btnOccupancy.addActionListener(e -> showPanel(occupancyPanel, "Occupancy & Room Availability"));
         btnAssignments.addActionListener(e -> showPanel(assignmentPanel, "Room Assignments, Transfer & Check-Out"));
@@ -252,8 +251,33 @@ public class Main extends JFrame {
         rightBox.setBackground(gray);
 
         JLabel lOut = new JLabel("Resident Details"); lOut.setBounds(25, 25, 310, 28); lOut.setFont(lblFont);
-        txtResOutput = createOutputArea();
-        JScrollPane scrollRes = new JScrollPane(txtResOutput);
+
+        String[] resColumns = {"ID", "Name", "Contact", "Student", "Room", "Payment Status"};
+        resTableModel = new DefaultTableModel(resColumns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        tblResOutput = new JTable(resTableModel);
+        tblResOutput.setFont(new Font("Arial", Font.PLAIN, 12));
+        tblResOutput.setRowHeight(24);
+        tblResOutput.getTableHeader().setFont(new Font("Arial", Font.BOLD, 12));
+        tblResOutput.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tblResOutput.setAutoResizeMode(JTable.AUTO_RESIZE_OFF); // Enables horizontal scrolling
+
+        tblResOutput.getColumnModel().getColumn(0).setPreferredWidth(60);  // ID
+        tblResOutput.getColumnModel().getColumn(1).setPreferredWidth(120); // Name
+        tblResOutput.getColumnModel().getColumn(2).setPreferredWidth(95);  // Contact
+        tblResOutput.getColumnModel().getColumn(3).setPreferredWidth(60);  // Student
+        tblResOutput.getColumnModel().getColumn(4).setPreferredWidth(60);  // Room
+        tblResOutput.getColumnModel().getColumn(5).setPreferredWidth(110); // Payment Status
+
+        JScrollPane scrollRes = new JScrollPane(
+                tblResOutput,
+                JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
+                JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED
+        );
         scrollRes.setBounds(25, 60, 310, 335);
         lblResStatus = createStatusBanner(slate, 25, 415, 310);
 
@@ -261,6 +285,23 @@ public class Main extends JFrame {
 
         residentPanel.add(leftBox);
         residentPanel.add(rightBox);
+
+        // CLICK ROW TO LOAD RESIDENT INTO FORM
+        tblResOutput.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting() && tblResOutput.getSelectedRow() != -1) {
+                int row = tblResOutput.getSelectedRow();
+                String id = resTableModel.getValueAt(row, 0).toString();
+                Resident r = manager.searchResident(id);
+                if (r != null) {
+                    txtResId.setText(r.getId());
+                    txtResId.setEditable(false);
+                    txtResName.setText(r.getName());
+                    txtResContact.setText(r.getContact());
+                    chkIsStudent.setSelected(r.isStudent());
+                    lblResStatus.setText("Selected Resident (" + r.getId() + ")");
+                }
+            }
+        });
 
         // SEARCH FIRST
         btnSearchRes.addActionListener(e -> {
@@ -277,10 +318,11 @@ public class Main extends JFrame {
                 txtResContact.setText(r.getContact());
                 chkIsStudent.setSelected(r.isStudent());
 
-                txtResOutput.setText("RESIDENT FOUND:\n" + r.getDetails());
+                upsertResidentRow(r);
+                selectResidentRow(r.getId());
                 lblResStatus.setText("Resident Loaded (" + r.getId() + ")");
             } else {
-                txtResOutput.setText("No resident found with ID: " + id);
+                tblResOutput.clearSelection();
                 lblResStatus.setText("Resident Not Found");
             }
         });
@@ -307,7 +349,8 @@ public class Main extends JFrame {
 
             Resident r = new Resident(id, name, contact, isStudent);
             manager.addResident(r);
-            txtResOutput.setText("ADDED RESIDENT:\n" + r.getDetails());
+            upsertResidentRow(r);
+            selectResidentRow(r.getId());
             lblResStatus.setText("Resident Added Successfully");
             clearResidentForm();
         });
@@ -319,7 +362,7 @@ public class Main extends JFrame {
             String contact = txtResContact.getText().trim();
 
             if (id.isEmpty() || txtResId.isEditable()) {
-                lblResStatus.setText("Search the Resident ID first");
+                lblResStatus.setText("Search or select a Resident first");
                 return;
             }
             if (name.isEmpty() || contact.isEmpty()) {
@@ -331,7 +374,8 @@ public class Main extends JFrame {
             if (r != null) {
                 manager.updateResident(id, new String[]{name, contact});
                 r.setStudent(chkIsStudent.isSelected());
-                txtResOutput.setText("UPDATED RESIDENT:\n" + r.getDetails());
+                upsertResidentRow(r);
+                selectResidentRow(r.getId());
                 lblResStatus.setText("Resident Updated Successfully");
                 clearResidentForm();
             } else {
@@ -343,7 +387,7 @@ public class Main extends JFrame {
         btnRemoveRes.addActionListener(e -> {
             String id = txtResId.getText().trim();
             if (id.isEmpty() || txtResId.isEditable()) {
-                lblResStatus.setText("Search the Resident ID first");
+                lblResStatus.setText("Search or select a Resident first");
                 return;
             }
             Resident r = manager.searchResident(id);
@@ -360,7 +404,7 @@ public class Main extends JFrame {
                     manager.checkOut(id);
                 }
                 manager.removeResident(id);
-                txtResOutput.setText("REMOVED RESIDENT ID: " + id);
+                removeResidentRow(id);
                 lblResStatus.setText("Resident Removed Successfully");
                 clearResidentForm();
             }
@@ -369,9 +413,62 @@ public class Main extends JFrame {
         // CLEAR
         btnResetRes.addActionListener(e -> {
             clearResidentForm();
-            txtResOutput.setText("");
+            tblResOutput.clearSelection();
             lblResStatus.setText("Ready");
         });
+    }
+
+    private void upsertResidentRow(Resident r) {
+        Object[] rowData = {
+            r.getId(),
+            r.getName(),
+            r.getContact(),
+            r.isStudent() ? "Yes" : "No",
+            r.getRoomNo(),
+            r.getStatus()
+        };
+        for (int i = 0; i < resTableModel.getRowCount(); i++) {
+            if (resTableModel.getValueAt(i, 0).toString().equals(r.getId())) {
+                for (int col = 0; col < rowData.length; col++) {
+                    resTableModel.setValueAt(rowData[col], i, col);
+                }
+                return;
+            }
+        }
+        resTableModel.addRow(rowData);
+    }
+
+    private void removeResidentRow(String id) {
+        for (int i = 0; i < resTableModel.getRowCount(); i++) {
+            if (resTableModel.getValueAt(i, 0).toString().equals(id)) {
+                resTableModel.removeRow(i);
+                return;
+            }
+        }
+    }
+
+    private void selectResidentRow(String id) {
+        for (int i = 0; i < resTableModel.getRowCount(); i++) {
+            if (resTableModel.getValueAt(i, 0).toString().equals(id)) {
+                tblResOutput.setRowSelectionInterval(i, i);
+                tblResOutput.scrollRectToVisible(tblResOutput.getCellRect(i, 0, true));
+                return;
+            }
+        }
+    }
+
+    private void refreshResidentTable() {
+        for (int i = 0; i < resTableModel.getRowCount(); i++) {
+            String id = resTableModel.getValueAt(i, 0).toString();
+            Resident r = manager.searchResident(id);
+            if (r != null) {
+                resTableModel.setValueAt(r.getName(), i, 1);
+                resTableModel.setValueAt(r.getContact(), i, 2);
+                resTableModel.setValueAt(r.isStudent() ? "Yes" : "No", i, 3);
+                resTableModel.setValueAt(r.getRoomNo(), i, 4);
+                resTableModel.setValueAt(r.getStatus(), i, 5);
+            }
+        }
     }
 
     private void clearResidentForm() {
@@ -473,7 +570,6 @@ public class Main extends JFrame {
                 lblRoomStatus.setText("Error: Room No. already exists");
                 return;
             }
-            // try catch
             try {
                 double rate = Double.parseDouble(txtRoomRate.getText().trim());
                 int occ = Integer.parseInt(txtInitialOcc.getText().trim());
@@ -856,7 +952,7 @@ public class Main extends JFrame {
                 txtPayOutput.setText("RENT CALCULATION:\nResident: " + r.getName() + " (" + id + ")"
                         + "\nRole: " + r.getRole()
                         + "\nBase Rent: " + String.format("%.2f", baseRent)
-                        + "\nDiscount: " + (r.isStudent() ? "15% Student Discount Applied" : "None")
+                        + "\nDiscount: " + (r.isStudent() ? "10% Student Discount Applied" : "None")
                         + "\nFinal Rent Charge: " + String.format("%.2f", finalRent));
                 lblPayStatus.setText("Final Rent: " + String.format("%.2f", finalRent));
             } catch (NumberFormatException ex) {
