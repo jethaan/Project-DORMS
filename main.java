@@ -209,14 +209,14 @@ public class Main extends JFrame {
     }
 
     // ==================== 1. RESIDENT PANEL ====================
-    private void buildResidentPanel(Color gray, Color slate, Font lblFont, Font fldFont, Font btnFont) {
+    private void buildResidentPanel(Color green, Color slate, Font lblFont, Font fldFont, Font btnFont) {
         residentPanel = new JPanel(null);
         residentPanel.setBounds(0, 0, 795, 530);
         residentPanel.setBackground(Color.WHITE);
 
         JPanel leftBox = new JPanel(null);
         leftBox.setBounds(0, 0, 430, 530);
-        leftBox.setBackground(gray);
+        leftBox.setBackground(green);
 
         JLabel l1 = new JLabel("Resident ID"); l1.setBounds(30, 35, 110, 30); l1.setFont(lblFont);
         txtResId = new JTextField(); txtResId.setBounds(145, 35, 155, 30); txtResId.setFont(fldFont);
@@ -231,7 +231,7 @@ public class Main extends JFrame {
         JLabel l4 = new JLabel("Student?"); l4.setBounds(30, 200, 110, 30); l4.setFont(lblFont);
         chkIsStudent = new JCheckBox("Student Discount Eligible");
         chkIsStudent.setBounds(145, 200, 255, 30);
-        chkIsStudent.setBackground(gray);
+        chkIsStudent.setBackground(green);
         chkIsStudent.setFont(fldFont);
 
         JButton btnAddRes = createActionButton("Add Resident", 30, 270, 178, 38, btnFont);
@@ -248,7 +248,7 @@ public class Main extends JFrame {
 
         JPanel rightBox = new JPanel(null);
         rightBox.setBounds(435, 0, 360, 530);
-        rightBox.setBackground(gray);
+        rightBox.setBackground(green);
 
         JLabel lOut = new JLabel("Resident Details"); lOut.setBounds(25, 25, 310, 28); lOut.setFont(lblFont);
 

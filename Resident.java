@@ -53,6 +53,6 @@ public class Resident extends Person {
         return status; 
     }
     public void setStatus(PaymentStatus status) {
-        this.status = status;
+        this.status = status;   
     }
 }
