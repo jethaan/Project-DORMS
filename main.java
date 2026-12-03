@@ -309,11 +309,11 @@ final class SampleData {
             String[][] rooms = {{"101","4","2500"},{"102","4","2500"},{"103","2","3000"},{"104","2","3000"},
                     {"105","4","2500"},{"106","4","2500"},{"107","2","3000"},{"108","2","3000"}};
             for (String[] x : rooms) s.addRoom(x[0], Integer.parseInt(x[1]), Double.parseDouble(x[2]));
-            String[][] res = {{"Hasliy Oliveros","S","0917-123-4567","101"},{"Maria Leonora","S","0918-234-5678","107"},
+            String[][] res = {{"Hasliy Oliveros","S","0917-123-4567","101"},{"Maria Leonora","N","0918-234-5678","107"},
                     {"Jex Ramos","S","0919-345-6789","101"},{"Jose Batumbakal","N","0920-456-7890","106"},
                     {"Ethan Baloso","S","0921-567-8901","101"},{"Juan Dela Cruz","N","0922-678-9012","107"},
-                    {"Bryan Atienza","S","0923-789-0123","101"},{"Andres Bonifacio","S","0924-890-1234","106"},
-                    {"Kyle Alinsug","N","0925-901-2345","104"},{"Jose Rizal","S","0926-012-3456","108"}};
+                    {"Bryan Atienza","S","0923-789-0123","101"},{"Andres Bonifacio","N","0924-890-1234","106"},
+                    {"Kyle Alinsug","S","0925-901-2345","104"},{"Jose Rizal","N","0926-012-3456","108"}};
             for (String[] x : res) {
                 Resident r = s.addResident(x[0], x[2], x[1].equals("S"));
                 if (!x[3].isEmpty()) s.assign(r, s.findRoom(x[3]));
@@ -751,7 +751,7 @@ class RoomsPage extends TablePage {
 
 class PaymentsPage extends TablePage {
     public PaymentsPage(DormitoryService dorm, Runnable onChange) {
-        super(dorm, onChange, "Payments", "Resident ID", "Name", "Rent Due", "Payment Status", "Amount Paid", "Date Paid", "Valid Until");
+        super(dorm, onChange, "Payments", "Resident ID", "Name", "Room No.", "Rent Due", "Payment Status", "Amount Paid", "Date Paid", "Valid Until");
         enableSearch();
         addButton("Record Payment", e -> recordPayment());
         addButton("Mark as Paid", e -> markPaid());
@@ -765,7 +765,7 @@ class PaymentsPage extends TablePage {
         for (Resident r : dorm.getResidents()) {
             String status = dorm.getPaymentStatus(r);
             Payment p = "Paid".equals(status) ? dorm.getLatestPayment(r) : null;
-            rows.add(new Object[]{r.getId(), r.getName(),
+            rows.add(new Object[]{r.getId(), r.getName(), r.getRoomNo(),
                     DormitoryService.hasRoom(r) ? Theme.peso(dorm.calculateRent(r)) : "-",
                     status,
                     p == null ? "-" : Theme.peso(p.getAmount()),
