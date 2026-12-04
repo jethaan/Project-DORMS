@@ -254,8 +254,16 @@ class DormitoryService {
     public double calculateRent(Resident r) { return Math.max(0, backend.calculateRent(r.getId(), 0)); }
 
     public void recordPayment(Resident r, double amount, int months) throws DormitoryException {
-        if (amount <= 0) throw new DormitoryException("Amount must be greater than zero.");
-        if (months < 1) throw new DormitoryException("Months covered must be at least 1.");
+        if (!hasRoom(r))
+            throw new DormitoryException(r.getName() + " has no assigned room. Assign a room first.");
+        if (months < 1)
+            throw new DormitoryException("Months covered must be at least 1.");
+        double expected = calculateRent(r) * months;
+        if (Double.isNaN(amount) || Double.isInfinite(amount) || amount <= 0)
+            throw new DormitoryException("Enter a valid numeric amount.");
+        if (Math.abs(amount - expected) > 0.01)
+            throw new DormitoryException("Amount must match the exact rent due: " + Theme.peso(expected)
+                    + " (" + months + " month" + (months > 1 ? "s" : "") + ").");
         backend.recordPayment(r.getId(), amount, LocalDate.now().plusMonths(months));
     }
 
@@ -787,20 +795,33 @@ class PaymentsPage extends TablePage {
     private void recordPayment() {
         Resident r = selected();
         if (r == null) return;
-        double rent = dorm.calculateRent(r);
-        String note = !DormitoryService.hasRoom(r) ? "No room assigned - enter the amount manually."
-                : "Rent due: " + Theme.peso(rent) + (r.isStudent()
-                ? " (includes " + (int) Math.round(Room.STUDENT_DISCOUNT * 100) + "% student discount)" : "");
-        JTextField amount = new JTextField(String.format("%.2f", rent));
+        if (!DormitoryService.hasRoom(r)) {
+            msg(r.getName() + " has no assigned room. Assign a room first before recording a payment.");
+            return;
+        }
+        double monthlyRent = dorm.calculateRent(r);
+        String discountInfo = r.isStudent()
+                ? " (includes " + (int) Math.round(Room.STUDENT_DISCOUNT * 100) + "% student discount)" : "";
+        JLabel note = new JLabel("Monthly rent: " + Theme.peso(monthlyRent) + discountInfo);
+        JTextField amount = new JTextField(String.format("%.2f", monthlyRent));
         JSpinner months = new JSpinner(new SpinnerNumberModel(1, 1, 12, 1));
-        Object[] form = {note, "Amount paid:", amount, "Months covered (validity period):", months};
+        months.addChangeListener(e -> {
+            int m = (Integer) months.getValue();
+            amount.setText(String.format("%.2f", monthlyRent * m));
+        });
+        Object[] form = {note, "Months covered (validity period):", months, "Amount paid:", amount};
         if (JOptionPane.showConfirmDialog(this, form, "Record Payment - " + r.getName(), JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION) return;
+        String raw = amount.getText().replace(",", "").trim();
+        if (!raw.matches("\\d+(\\.\\d{1,2})?")) {
+            msg("Enter a valid numeric amount (numbers only, up to 2 decimal places).");
+            return;
+        }
         try {
-            dorm.recordPayment(r, Double.parseDouble(amount.getText().replace(",", "").trim()), (Integer) months.getValue());
+            dorm.recordPayment(r, Double.parseDouble(raw), (Integer) months.getValue());
             onChange.run();
         } catch (NumberFormatException ex) {
-            msg("Enter a valid amount.");
+            msg("Enter a valid numeric amount.");
         } catch (DormitoryException ex) {
             msg(ex.getMessage());
         }
